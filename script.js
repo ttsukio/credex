@@ -1,9 +1,8 @@
-// constant subjects
-
+// constant subjects - the official ncea subject lists by year level
 const NCEA_SUBJECTS = {
     year11: [
         "Science Extension", "Drama", "Dance", "Health", "Physical Education",
-        "Art", "Music", "Digital Technology", "Frecnh", "Maori", "Chinese",
+        "Art", "Music", "Digital Technology", "French", "Maori", "Chinese",
         "Materials Technology", "Processing Technology", "Religious Education",
         "English", "Mathematics", "Science", "Social Studies"
     ],
@@ -26,46 +25,141 @@ const NCEA_SUBJECTS = {
     ]
 };
 
+// list of subjects that count for university entrance (ue)
+const UE_APPROVED_SUBJECTS = [
+    "Accounting", "Biology", "Business Studies", "Calculus", "Chemistry",
+    "Chinese", "Classical Studies", "Dance", "Digital Technology", "Drama",
+    "Economics", "English", "French", "Geography", "Health", "History",
+    "Media Studies", "Music", "Physical Education", "Physics",
+    "Religious Education", "Statistics", "Te Reo Māori",
+    "Art Design", "Art History", "Art Painting", "Art Photography",
+    "Materials Technology", "Processing Technology"
+];
+
+let currentFilter = 'all';  // 'all' or 'approved' - for filtering ue subjects
+let currentYear = '13';
+let creditChart = null;
+let selectedSubjectsSet = new Set(); // store selected subjects so they survive search
+
+function handleYearChange() {
+    const yearSelect = document.getElementById('year-level');
+    currentYear = yearSelect.value;
+    
+    const ueFilterContainer = document.getElementById('ue-filter-container');
+    if (ueFilterContainer) {
+        if (currentYear === '13') {
+            ueFilterContainer.style.display = 'block';
+        } else {
+            ueFilterContainer.style.display = 'none';
+        }
+    }
+    
+    currentFilter = 'all';
+    updateFilterButtons('all');
+    filterSubjectsByYear();
+}
+
 function filterSubjectsByYear() {
     const year = document.getElementById('year-level').value;
     const container = document.getElementById('subjects');
     
     let subjects = [];
-    if (year === '11') subjects = NCEA_SUBJECTS.year11;
-    else if (year === '12') subjects = NCEA_SUBJECTS.year12;
-    else subjects = NCEA_SUBJECTS.year13;
+    if (year === '11') subjects = [...NCEA_SUBJECTS.year11];
+    else if (year === '12') subjects = [...NCEA_SUBJECTS.year12];
+    else subjects = [...NCEA_SUBJECTS.year13];
     
-    // Store current subjects for search
+    window.currentFullSubjects = subjects;
+    
+    if (year === '13' && currentFilter === 'approved') {
+        subjects = subjects.filter(subject => isUEApproved(subject));
+    }
+    
     window.currentSubjects = subjects;
     
-    container.innerHTML = subjects.map(subject => 
-        `<div class="subject-option" onclick="toggleSubject(this)">${subject}</div>`
-    ).join('');
+    // render subjects with ue badges for year 13
+    container.innerHTML = subjects.map(subject => {
+        const isSelected = selectedSubjectsSet.has(subject);
+        if (year === '13' && isUEApproved(subject)) {
+            return `<div class="subject-option ue-approved ${isSelected ? 'selected' : ''}" onclick="toggleSubject(this)" data-approved="true" data-subject="${subject}">
+                        ${subject}
+                        <span class="ue-badge" title="UE Approved - Counts toward University Entrance">🎓 UE</span>
+                    </div>`;
+        } else if (year === '13' && !isUEApproved(subject)) {
+            return `<div class="subject-option ${isSelected ? 'selected' : ''}" onclick="toggleSubject(this)" data-approved="false" data-subject="${subject}">
+                        ${subject}
+                        <span class="ue-badge not-approved" title="Not UE Approved - Does not count toward University Entrance">❌</span>
+                    </div>`;
+        } else {
+            return `<div class="subject-option ${isSelected ? 'selected' : ''}" onclick="toggleSubject(this)" data-subject="${subject}">${subject}</div>`;
+        }
+    }).join('');
 }
 
-// search subjects function
+function filterSubjectsByUE(type) {
+    currentFilter = type;
+    updateFilterButtons(type);
+    filterSubjectsByYear();
+}
+
+function updateFilterButtons(active) {
+    const allBtn = document.getElementById('ue-filter-all');
+    const approvedBtn = document.getElementById('ue-filter-approved');
+    
+    if (allBtn && approvedBtn) {
+        if (active === 'all') {
+            allBtn.classList.add('active');
+            approvedBtn.classList.remove('active');
+        } else {
+            allBtn.classList.remove('active');
+            approvedBtn.classList.add('active');
+        }
+    }
+}
+
+function isUEApproved(subjectName) {
+    return UE_APPROVED_SUBJECTS.includes(subjectName);
+}
+
+// search subjects function - keeps selected subjects selected
 function searchSubjects() {
     const searchTerm = document.getElementById('subject-search')?.value.toLowerCase() || '';
     const container = document.getElementById('subjects');
     const year = document.getElementById('year-level').value;
     
     let subjects = [];
-    if (year === '11') subjects = NCEA_SUBJECTS.year11;
-    else if (year === '12') subjects = NCEA_SUBJECTS.year12;
-    else subjects = NCEA_SUBJECTS.year13;
+    if (year === '11') subjects = [...NCEA_SUBJECTS.year11];
+    else if (year === '12') subjects = [...NCEA_SUBJECTS.year12];
+    else subjects = [...NCEA_SUBJECTS.year13];
     
-    const filtered = subjects.filter(subject => 
-        subject.toLowerCase().includes(searchTerm)
-    );
+    if (year === '13' && currentFilter === 'approved') {
+        subjects = subjects.filter(subject => isUEApproved(subject));
+    }
     
-    container.innerHTML = filtered.map(subject => 
-        `<div class="subject-option" onclick="toggleSubject(this)">${subject}</div>`
-    ).join('');
+    let filtered = subjects;
+    if (searchTerm !== '') {
+        filtered = subjects.filter(subject => 
+            subject.toLowerCase().includes(searchTerm)
+        );
+    }
+    
+    // render with selected class preserved
+    container.innerHTML = filtered.map(subject => {
+        const isSelected = selectedSubjectsSet.has(subject);
+        if (year === '13' && isUEApproved(subject)) {
+            return `<div class="subject-option ue-approved ${isSelected ? 'selected' : ''}" onclick="toggleSubject(this)" data-approved="true" data-subject="${subject}">
+                        ${subject}
+                        <span class="ue-badge" title="UE Approved - Counts toward University Entrance">🎓 UE</span>
+                    </div>`;
+        } else if (year === '13' && !isUEApproved(subject)) {
+            return `<div class="subject-option ${isSelected ? 'selected' : ''}" onclick="toggleSubject(this)" data-approved="false" data-subject="${subject}">
+                        ${subject}
+                        <span class="ue-badge not-approved" title="Not UE Approved - Does not count toward University Entrance">❌</span>
+                    </div>`;
+        } else {
+            return `<div class="subject-option ${isSelected ? 'selected' : ''}" onclick="toggleSubject(this)" data-subject="${subject}">${subject}</div>`;
+        }
+    }).join('');
 }
-
-let creditChart = null;
-
-// going to diff pages
 
 function goToDashboard() { window.location.href = "dashboard.html"; }
 function goToSubjects() { window.location.href = "subjects.html"; }
@@ -76,12 +170,11 @@ function logout() {
     localStorage.removeItem('gradientColor1');
     localStorage.removeItem('gradientColor2');
     localStorage.removeItem('theme');
-    document.body.style.background = 'linear-gradient(135deg, #68537b 0%, #4f5d80 100%)';
+    document.body.style.background = 'linear-gradient(135deg, #9b59b6 0%, #3498db 100%)';
     goToLogin();
 }
 
-// whatever firebase is on
-
+// firebase functions
 async function saveUserToFirebase(userData) {
     try {
         await db.collection('users').doc(userData.username).set(userData);
@@ -107,8 +200,7 @@ async function hashPassword(password) {
         .join('');
 }
 
-// login and signup pageeee
-
+// login and signup
 async function signup() {
     const username = document.getElementById('username')?.value;
     const password = document.getElementById('password')?.value;
@@ -162,24 +254,30 @@ async function login() {
 }
 
 // subjects page stuff
-
 function displaySubjects() {
     const year = document.getElementById('year-level')?.value || '13';
-    filterSubjectsByYear();
+    currentYear = year;
+    handleYearChange();
     
-    // add search event listener
     const searchInput = document.getElementById('subject-search');
     if (searchInput) {
+        searchInput.removeEventListener('input', searchSubjects);
         searchInput.addEventListener('input', searchSubjects);
     }
 }
 
 function toggleSubject(element) {
     element.classList.toggle('selected');
+    const subjectName = element.getAttribute('data-subject') || element.textContent.trim().replace('🎓 UE', '').replace('❌', '').trim();
+    if (element.classList.contains('selected')) {
+        selectedSubjectsSet.add(subjectName);
+    } else {
+        selectedSubjectsSet.delete(subjectName);
+    }
 }
 
 async function saveSubjectsAndGoToDashboard() {
-    const selectedSubjects = [...document.querySelectorAll('.subject-option.selected')].map(el => el.textContent);
+    const selectedSubjects = Array.from(selectedSubjectsSet);
     
     if (selectedSubjects.length === 0) {
         alert('Please select at least one subject!');
@@ -204,7 +302,6 @@ async function saveSubjectsAndGoToDashboard() {
 }
 
 // loading dashboard stuff
-
 function loadDashboardUser(userData) {
     const usernameDisplay = document.getElementById('username-display');
     if (userData && usernameDisplay) {
@@ -228,6 +325,34 @@ function loadSubjectsOnDashboard(userData) {
     } else {
         subjectsDisplay.innerHTML = '<div class="subject-tag">No subjects selected</div>';
     }
+}
+
+// calculate ue progress for year 13 students
+function loadUEProgress(userData) {
+    if (userData.yearLevel !== '13') return null;
+    
+    const approvedCredits = {};
+    let totalApprovedCredits = 0;
+    let subjectsComplete = 0;
+    
+    userData.credits.forEach(credit => {
+        if (UE_APPROVED_SUBJECTS.includes(credit.subject) && credit.grade !== 'Literacy') {
+            if (!approvedCredits[credit.subject]) approvedCredits[credit.subject] = 0;
+            approvedCredits[credit.subject] += credit.credits;
+        }
+    });
+    
+    const subjectList = [];
+    for (let subject in approvedCredits) {
+        const credits = approvedCredits[subject];
+        const isComplete = credits >= 14;
+        if (isComplete) subjectsComplete++;
+        subjectList.push({ subject, credits, isComplete });
+    }
+    
+    subjectList.sort((a, b) => b.credits - a.credits);
+    
+    return { subjectsComplete, subjectList };
 }
 
 function loadCredits(userData) {
@@ -302,9 +427,39 @@ function loadCredits(userData) {
     if (elements.total) elements.total.textContent = totals.total;
     
     createOrUpdateChart(userData);
+    
+    // show ue progress for year 13 students
+    if (userData.yearLevel === '13') {
+        const ueProgress = loadUEProgress(userData);
+        const ueContainer = document.getElementById('ue-progress-container');
+        if (ueContainer && ueProgress) {
+            const needMore = 3 - ueProgress.subjectsComplete;
+            let ueHtml = `
+                <div class="ue-progress-card">
+                    <h3>🎓 University Entrance Progress</h3>
+                    <div class="ue-progress-status">${ueProgress.subjectsComplete}/3 Approved Subjects Complete</div>
+                    <div class="ue-progress-bar"><div class="ue-progress-fill" style="width: ${(ueProgress.subjectsComplete / 3) * 100}%"></div></div>
+            `;
+            
+            ueProgress.subjectList.forEach(subj => {
+                ueHtml += `<div class="ue-subject-row">
+                    <span>${subj.subject}</span>
+                    <span class="${subj.isComplete ? 'ue-complete' : ''}">${subj.credits}/14 credits</span>
+                </div>`;
+            });
+            
+            if (needMore > 0) {
+                ueHtml += `<div class="ue-need-more">Need ${needMore} more approved subject${needMore > 1 ? 's' : ''} with 14 credits</div>`;
+            } else {
+                ueHtml += `<div class="ue-need-more" style="background:#2ecc71; color:white;">✓ You meet the UE approved subjects requirement!</div>`;
+            }
+            
+            ueHtml += `</div>`;
+            ueContainer.innerHTML = ueHtml;
+            ueContainer.style.display = 'block';
+        }
+    }
 }
-
-// THAT DAMN PIE
 
 function createOrUpdateChart(userData) {
     const ctx = document.getElementById('credit-chart')?.getContext('2d');
@@ -318,30 +473,30 @@ function createOrUpdateChart(userData) {
     
     if (creditChart) creditChart.destroy();
     
-creditChart = new Chart(ctx, {
-    type: 'pie',
-    data: {
-        labels: ['Literacy', 'Achieved', 'Merit', 'Excellence'],
-        datasets: [{
-            data: [counts.literacy, counts.achieved, counts.merit, counts.excellence],
-            backgroundColor: ['#8B4513', '#2ecc71', '#3498db', '#f1c40f'],
-            borderWidth: 2, borderColor: 'white'
-        }]
-    },
-    options: {
-        responsive: true,
-        maintainAspectRatio: true,
-        plugins: { 
-            legend: { 
-                position: 'bottom',
-                labels: { font: { size: window.innerWidth < 768 ? 10 : 12 } }
+    creditChart = new Chart(ctx, {
+        type: 'pie',
+        data: {
+            labels: ['Literacy', 'Achieved', 'Merit', 'Excellence'],
+            datasets: [{
+                data: [counts.literacy, counts.achieved, counts.merit, counts.excellence],
+                backgroundColor: ['#8B4513', '#2ecc71', '#3498db', '#f1c40f'],
+                borderWidth: 2, borderColor: 'white'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: { 
+                legend: { 
+                    position: 'bottom',
+                    labels: { font: { size: window.innerWidth < 768 ? 10 : 12 } }
+                }
             }
         }
-    }
-})};
+    });
+}
 
 // adding or subtracting credits
-
 function populateSubjectDropdown() {
     const select = document.getElementById('subject-select');
     const user = JSON.parse(localStorage.getItem('currentUser'));
@@ -429,8 +584,7 @@ async function subtractCredit() {
     showSubtractSuccessPopup(remove, subject);
 }
 
-// THE DAMN CONFETTI
-
+// confetti fun
 function showSuccessPopup(credits, grade, subject) {
     document.getElementById('success-message').textContent = `${credits} ${grade} ${subject} credits successfully added!`;
     createConfetti(50);
@@ -461,12 +615,11 @@ function createConfetti(count) {
 function addAnotherCredit() { closeSuccessPopup(); showAddCreditPopup(); }
 function closeSuccessPopup() { document.getElementById('success-popup').style.display = 'none'; }
 
-// THE DAMN SETTINGS BUTTON
-
+// settings functions
 function showSettings() {
     const user = JSON.parse(localStorage.getItem('currentUser'));
-    const c1 = localStorage.getItem('gradientColor1') || '#68537b';
-    const c2 = localStorage.getItem('gradientColor2') || '#4f5d80';
+    const c1 = localStorage.getItem('gradientColor1') || '#9b59b6';
+    const c2 = localStorage.getItem('gradientColor2') || '#3498db';
     
     if (user) {
         let goal = document.getElementById('settings-endorsement-goal');
@@ -516,7 +669,6 @@ function loadSubjectsInSettings() {
         </div>`
     ).join('') : '<p style="color:#7f8c8d;text-align:center;">No subjects selected</p>';
     
-    // fix: get all subjects from all years for settings
     const allSubjects = [...NCEA_SUBJECTS.year11, ...NCEA_SUBJECTS.year12, ...NCEA_SUBJECTS.year13];
     const uniqueSubjects = [...new Set(allSubjects)];
     
@@ -551,7 +703,28 @@ async function removeSubject(subject) {
     }
 }
 
-// rank score
+async function deleteAccount() {
+    const confirmed = confirm('This will delete all your credits and data. Are you reallyyy sure?');
+    
+    if (!confirmed) return;
+    
+    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+    if (!currentUser) return;
+    
+    try {
+        await db.collection('users').doc(currentUser.username).delete();
+        localStorage.removeItem('currentUser');
+        localStorage.removeItem('gradientColor1');
+        localStorage.removeItem('gradientColor2');
+        localStorage.removeItem('theme');
+        document.body.style.background = 'linear-gradient(135deg, #9b59b6 0%, #3498db 100%)';
+        alert('Your account has been deleted.');
+        window.location.href = 'index.html';
+    } catch (error) {
+        console.error('Error deleting account:', error);
+        alert('Could not delete account. Please try again.');
+    }
+}
 
 function loadRankScore() {
     const user = JSON.parse(localStorage.getItem('currentUser'));
@@ -587,8 +760,7 @@ function loadRankScore() {
     if (els.total) els.total.textContent = total;
 }
 
-// help, forgot password, whatever else
-
+// help and forgot password
 function showHelp() {
     const content = document.getElementById('help-content');
     const path = window.location.pathname;
@@ -597,11 +769,11 @@ function showHelp() {
     if (path.includes('index.html')) {
         html = '<h3>Login Page</h3><ul><li>Login: Enter username/password, click Login</li><li>Sign Up: First time? Click Sign Up</li><li>Forgot Password: Click the link (too bad!)</li></ul>';
     } else if (path.includes('subjects.html')) {
-        html = '<h3>Subject Selection</h3><ul><li>Year Level: Select your year</li><li>Search: Type to filter subjects</li><li>Literacy Credits: Check if you have 20 already</li><li>Choose Subjects: Click subjects to select</li><li>Start Tracking: Click button when done</li></ul>';
+        html = '<h3>Subject Selection</h3><ul><li>Year Level: Select your year</li><li>Search: Type to filter subjects</li><li>Literacy Credits: Check if you have 20 already</li><li>Choose Subjects: Click subjects to select</li><li>Start Tracking: Click button when done</li><li>UE Badge: 🎓 means the subject counts for University Entrance (Year 13 only)</li></ul>';
     } else if (path.includes('dashboard.html')) {
-        html = '<h3>Dashboard</h3><ul><li>Progress Bar: Shows total credits (80 to pass)</li><li>Stats: Breakdown by grade</li><li>Pie Chart: Visual representation</li><li>Add Credits: + button</li><li>Subtract Credits: - button</li><li>Settings: Gear icon to customize</li></ul>';
+        html = '<h3>Dashboard</h3><ul><li>Progress Bar: Shows total credits (80 to pass)</li><li>Stats: Breakdown by grade</li><li>Pie Chart: Visual representation</li><li>Add Credits: + button</li><li>Subtract Credits: - button</li><li>Settings: Gear icon to customize</li><li>UE Progress: Shows how close you are to 3 approved subjects (Year 13 only)</li></ul>';
     } else if (path.includes('rank_score.html')) {
-        html = '<h3>Rank Score</h3><ul><li>Rank Score: Calculated from your credits</li><li>Excellence = 4 points</li><li>Merit = 3 points</li><li>Achieved = 2 points</li></ul>';
+        html = '<h3>Rank Score</h3><ul><li>Rank Score: Calculated from your credits</li><li>Excellence = 4 points</li><li>Merit = 3 points</li><li>Achieved = 2 points</li><li>Higher rank score = better university options</li></ul>';
     }
     
     content.innerHTML = html;
@@ -612,21 +784,35 @@ function closeHelp() { document.getElementById('help-popup').style.display = 'no
 function showForgotPassword() { document.getElementById('forgot-password-popup').style.display = 'flex'; }
 function closeForgotPassword() { document.getElementById('forgot-password-popup').style.display = 'none'; }
 
-// stuff to make sure it works
+function showUEInfo() {
+    const content = document.getElementById('help-content');
+    content.innerHTML = `
+        <h3>What is University Entrance (UE)?</h3>
+        <p>UE is the minimum requirement to study at a New Zealand university.</p>
+        <ul>
+            <li><strong>NCEA Level 3 Certificate</strong> - 60 credits at Level 3</li>
+            <li><strong>3 Approved Subjects</strong> - 14 credits in each (42 total)</li>
+            <li><strong>UE Literacy</strong> - 10 credits (Reading + Writing)</li>
+            <li><strong>UE Numeracy</strong> - 10 credits at Level 1 or above</li>
+        </ul>
+        <p>Subjects with the <strong>🎓 UE</strong> badge count toward the "3 Approved Subjects" requirement. You need 14 credits in each of 3 different approved subjects.</p>
+        <p>The tracker on your dashboard shows which approved subjects you have and how close you are to 14 credits in each.</p>
+        <p style="margin-top: 10px; font-style: italic;">Source: NZQA Official Website</p>
+    `;
+    document.getElementById('help-popup').style.display = 'flex';
+}
 
-// stuff to make sure it works
-
+// page initialization
 document.addEventListener('DOMContentLoaded', async function() {
     const user = JSON.parse(localStorage.getItem('currentUser'));
     const path = window.location.pathname;
     
-    // LOAD GRADIENT COLORS (ADD THIS BACK)
     const savedC1 = localStorage.getItem('gradientColor1');
     const savedC2 = localStorage.getItem('gradientColor2');
     if (savedC1 && savedC2) {
         document.body.style.background = `linear-gradient(135deg, ${savedC1}, ${savedC2})`;
     } else {
-        document.body.style.background = 'linear-gradient(135deg, #68537b 0%, #4f5d80 100%)';
+        document.body.style.background = 'linear-gradient(135deg, #9b59b6 0%, #3498db 100%)';
     }
     
     if (path.includes('index.html') && user) {

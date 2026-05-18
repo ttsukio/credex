@@ -16,32 +16,25 @@
             messagingSenderId: "1022903146029",
             appId: "1:1022903146029:web:57bf20bd079409838ccaa4"
         };
-
         firebase.initializeApp(firebaseConfig);
         const db = firebase.firestore();
     </script>
 </head>
 <body>
-
     <div class="nav-bar">
         <div class="nav-left">
             <a href="index.html" style="text-decoration: none;"><h1>CREDEX</h1></a>
         </div>
-        <div class="nav-right">
-            <button onclick="window.location.href='calculator.html'" class="nav-calc-btn">📊</button>
-            <button onclick="showSettings()" class="nav-settings-btn">⚙️</button>
-        </div>
+        <!-- no buttons on index page anymore -->
     </div>
 
     <div id="login-page">
         <h1>CREDEX</h1>
         <p>NCEA Credit Tracker</p>
-
         <div class="login-form">
             <input type="text" id="username" placeholder="Username">
             <input type="password" id="password" placeholder="Password">
             <a href="#" id="forgot-password" onclick="showForgotPassword(); return false;">Forgot Password?</a>
-            
             <div class="buttons">
                 <button onclick="login()" class="btn-primary">Login</button>
                 <button onclick="signup()" class="btn-secondary">Sign up</button>
@@ -53,7 +46,7 @@
         <div class="popup-content" style="text-align: center;">
             <h2>Forgot Password?</h2>
             <div style="font-size: 48px; margin: 20px 0;">
-                <img src="https://i.pinimg.com/originals/5f/17/6a/5f176adeec9740da47aa0ec93a79e9c6.gif" width="100", height="100">
+                <img src="https://i.pinimg.com/originals/5f/17/6a/5f176adeec9740da47aa0ec93a79e9c6.gif" width="100" height="100">
             </div>
             <h3 style="margin: 20px 0; color: #2c3e50;">too bad, i cant do anything rn</h3>
             <div class="popup-buttons">
@@ -62,20 +55,17 @@
         </div>
     </div>
 
-<div class="help-button" onclick="showHelp()">
-    ?
-</div>
+    <div class="help-button" onclick="showHelp()">?</div>
 
-<div id="help-popup" class="popup-overlay">
-    <div class="popup-content" style="text-align: center; max-width: 500px;">
-        <h2>help</h2>
-        <div id="help-content" style="margin: 20px 0; text-align: left; line-height: 1.6;">
-        </div>
-        <div class="popup-buttons">
-            <button onclick="closeHelp()" style="width: 100%;">Got it!</button>
+    <div id="help-popup" class="popup-overlay">
+        <div class="popup-content" style="text-align: center; max-width: 500px;">
+            <h2>help</h2>
+            <div id="help-content" style="margin: 20px 0; text-align: left; line-height: 1.6;"></div>
+            <div class="popup-buttons">
+                <button onclick="closeHelp()" style="width: 100%;">Got it!</button>
+            </div>
         </div>
     </div>
-</div>
 
     <script src="script.js"></script>
 </body>

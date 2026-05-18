@@ -21,8 +21,8 @@ do a survey thingy for feedback, like google form i guess
 
 the maori heuristic thing, write M(aa)ori instead of just maori like  a white bitch
 
-dr houliston said, to add ue subjects like maybe an indicator showing which ones can
-
+when search bar you search it clears, fix
+dont want rank score calc and settings on the home page
 
 firebase? {
 
@@ -51,3 +51,6 @@ js in a separate page rather than the same one
 firebase
 hover over the subejcts on the bottom to see what credits are tehre, eg excellence?
 
+
+
+HELLO FIX THE DAMN LAYOUT? also get rid of the theme part
