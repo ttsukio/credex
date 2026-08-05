@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <title>CREDEX - Dashboard</title>
+    <link rel="icon" type="image/png" href="credex_logo.png">
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
     <script>
@@ -22,33 +23,32 @@
     </script>
 </head>
 <body>
-
-    <div class="nav-bar">
-        <div class="nav-left">
-            <a href="index.html">
-                <img src="credex_logo.png" alt="CREDEX Logo" style="height: 40px; width: auto;">
-                <h1>CREDEX</h1>
-            </a>
-        </div>
-        <div class="nav-right">
-            <button onclick="window.location.href='rank_score.html'" class="nav-btn">
-                <span>📊</span>
-                <span class="nav-label">Rank Score</span>
-            </button>
-            <button onclick="window.location.href='analytics.html'" class="nav-btn">
-                <span>📈</span>
-                <span class="nav-label">Analytics</span>
-            </button>
-            <button onclick="window.location.href='badges.html'" class="nav-btn">
-                <span>🏆</span>
-                <span class="nav-label">Badges</span>
-            </button>
-            <button onclick="showSettings()" class="nav-btn">
-                <span>⚙️</span>
-                <span class="nav-label">Settings</span>
-            </button>
-        </div>
+<div class="nav-bar">
+    <div class="nav-left">
+        <button onclick="window.location.href='dashboard.html'" class="nav-btn nav-logo-btn">
+            <span class="logo-text">CREDEX</span>
+            <span class="nav-label">Dashboard</span>
+        </button>
     </div>
+    <div class="nav-right">
+        <button onclick="window.location.href='rank_score.html'" class="nav-btn">
+            <span>📊</span>
+            <span class="nav-label">Rank Score</span>
+        </button>
+        <button onclick="window.location.href='analytics.html'" class="nav-btn">
+            <span>📈</span>
+            <span class="nav-label">Analytics</span>
+        </button>
+        <button onclick="window.location.href='badges.html'" class="nav-btn">
+            <span>🏆</span>
+            <span class="nav-label">Badges</span>
+        </button>
+        <button onclick="showSettings()" class="nav-btn">
+            <span>⚙️</span>
+            <span class="nav-label">Settings</span>
+        </button>
+    </div>
+</div>
 
     <div class="dashboard-one-page">
 

@@ -1115,21 +1115,39 @@ function closeHelp() { document.getElementById('help-popup').style.display = 'no
 
 // forgot password
 function showForgotPassword() {
-    const username = document.getElementById('username')?.value.trim();
+    document.getElementById('forgot-password-popup').style.display = 'flex';
+    document.getElementById('reset-username').value = '';
+    document.getElementById('hint-result').style.display = 'none';
+}
+
+function getHint() {
+    const username = document.getElementById('reset-username').value.trim();
     if (!username) {
-        alert('Please enter your username first!');
+        alert('Please enter your username');
         return;
     }
-
+    
     getUserFromFirebase(username).then(user => {
+        const hintResult = document.getElementById('hint-result');
+        const hintText = document.getElementById('hint-text');
+        
         if (!user) {
-            alert('Username not found!');
+            hintText.textContent = '❌ Username not found';
+            hintResult.style.display = 'block';
+            hintResult.style.background = 'rgba(231, 76, 60, 0.1)';
+            hintResult.style.border = '1px solid #e74c3c';
             return;
         }
-
-        let hintText = user.passwordHint ? `Your password hint: "${user.passwordHint}"` : 'No password hint set for this account.';
-        document.getElementById('forgot-password-popup').querySelector('h3').textContent = hintText;
-        document.getElementById('forgot-password-popup').style.display = 'flex';
+        
+        if (user.passwordHint) {
+            hintText.textContent = `"${user.passwordHint}"`;
+        } else {
+            hintText.textContent = 'No password hint set for this account.';
+        }
+        
+        hintResult.style.display = 'block';
+        hintResult.style.background = 'rgba(46, 204, 113, 0.1)';
+        hintResult.style.border = '1px solid #2ecc71';
     }).catch(() => {
         alert('Error checking username');
     });
