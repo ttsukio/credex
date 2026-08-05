@@ -24,7 +24,10 @@
 
     <div class="nav-bar">
         <div class="nav-left">
-            <a href="index.html"><h1>CREDEX</h1></a>
+            <a href="index.html">
+                <img src="credex_logo.png" alt="CREDEX Logo" style="height: 40px; width: auto;">
+                <h1>CREDEX</h1>
+            </a>
         </div>
     </div>
 
@@ -45,13 +48,10 @@
     <div id="hint-popup" class="popup-overlay">
         <div class="popup-content" style="text-align: center;">
             <h2>Password Hint</h2>
-            <p style="margin: 10px 0 20px; color: #7f8c8d;">Would you like to create a password hint?</p>
-            <div style="display: flex; gap: 10px;">
-                <button onclick="skipHint()" class="btn-secondary" style="flex: 1;">No Thanks</button>
-                <button onclick="createHint()" class="btn-primary" style="flex: 1;">Yes Please</button>
-            </div>
-            <div id="hint-input-container" style="display: none; margin-top: 20px;">
+            <p style="margin: 10px 0 20px; color: #7f8c8d;">Please create a password hint in case you forget your password.</p>
+            <div style="margin-top: 20px;">
                 <input type="text" id="password-hint-input" placeholder="Enter your hint (max 10 words)" maxlength="100" style="width: 100%; padding: 12px; border: 2px solid #ecf0f1; border-radius: 25px; font-size: 16px;">
+                <div style="color: #7f8c8d; font-size: 12px; margin-top: 5px;">Hint must be 10 words or less</div>
                 <button onclick="saveHint()" class="btn-primary" style="margin-top: 10px;">Save Hint</button>
             </div>
         </div>

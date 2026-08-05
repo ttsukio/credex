@@ -229,6 +229,17 @@ async function signup() {
         alert('Please enter a username and password!');
         return;
     }
+    
+    // username max length
+    if (username.length > 30) {
+        alert('Username cannot be longer than 30 characters');
+        return;
+    }
+    
+    if (password.length > 50) {
+        alert('Password cannot be longer than 50 characters');
+        return;
+    }
 
     try {
         if (await getUserFromFirebase(username)) {
@@ -253,7 +264,6 @@ async function signup() {
         alert('Signup error: ' + error.message);
     }
 }
-
 async function login() {
     const username = document.getElementById('username')?.value;
     const password = document.getElementById('password')?.value;
@@ -276,13 +286,6 @@ async function login() {
 }
 
 // password hint
-function skipHint() {
-    const pendingUser = JSON.parse(localStorage.getItem('pendingUser'));
-    if (pendingUser) {
-        saveUserAndProceed(pendingUser);
-    }
-    document.getElementById('hint-popup').style.display = 'none';
-}
 
 function createHint() {
     document.getElementById('hint-input-container').style.display = 'block';
@@ -292,7 +295,7 @@ function createHint() {
 function saveHint() {
     const hint = document.getElementById('password-hint-input').value.trim();
     if (!hint) {
-        alert('Please enter a hint or click No Thanks');
+        alert('Please enter a password hint!');
         return;
     }
     if (hint.split(' ').length > 10) {
@@ -1186,3 +1189,97 @@ document.addEventListener('DOMContentLoaded', async function() {
     if (path.includes('analytics.html')) loadAnalytics();
     if (path.includes('badges.html')) loadBadges();
 });
+
+// change password
+function showChangePassword() {
+    document.getElementById('change-password-popup').style.display = 'flex';
+    document.getElementById('current-password').value = '';
+    document.getElementById('new-password').value = '';
+    document.getElementById('confirm-new-password').value = '';
+    document.getElementById('hint-display-change').style.display = 'none';
+}
+
+function closeChangePassword() {
+    document.getElementById('change-password-popup').style.display = 'none';
+}
+
+function showHintOnChangePassword() {
+    const user = JSON.parse(localStorage.getItem('currentUser'));
+    if (!user) {
+        alert('Please log in first');
+        return;
+    }
+    
+    const hintDisplay = document.getElementById('hint-display-change');
+    if (user.passwordHint) {
+        hintDisplay.textContent = `Hint: ${user.passwordHint}`;
+        hintDisplay.style.display = 'block';
+    } else {
+        hintDisplay.textContent = 'No password hint set for this account.';
+        hintDisplay.style.display = 'block';
+    }
+}
+
+async function changePassword() {
+    const currentPassword = document.getElementById('current-password').value;
+    const newPassword = document.getElementById('new-password').value;
+    const confirmPassword = document.getElementById('confirm-new-password').value;
+    
+    const user = JSON.parse(localStorage.getItem('currentUser'));
+    if (!user) {
+        alert('Please log in first');
+        return;
+    }
+    
+    // edge cases
+    if (!currentPassword) {
+        alert('Please enter your current password');
+        return;
+    }
+    
+    if (!newPassword || !confirmPassword) {
+        alert('Please enter and confirm your new password');
+        return;
+    }
+    
+    // max length
+    if (newPassword.length > 50) {
+        alert('Password cannot be longer than 50 characters');
+        return;
+    }
+    
+    if (currentPassword.length > 50) {
+        alert('Password cannot be longer than 50 characters');
+        return;
+    }
+    
+    // check current password matches
+    const hashedCurrent = await hashPassword(currentPassword);
+    if (user.password !== hashedCurrent) {
+        alert('Current password is incorrect');
+        return;
+    }
+    
+    // check new password is different from current
+    if (currentPassword === newPassword) {
+        alert('New password cannot be the same as the current password');
+        return;
+    }
+    
+    // check passwords match
+    if (newPassword !== confirmPassword) {
+        alert('New passwords do not match');
+        return;
+    }
+    
+    // hash new password
+    const hashedNew = await hashPassword(newPassword);
+    user.password = hashedNew;
+    
+    // update in firebase
+    await saveUserToFirebase(user);
+    localStorage.setItem('currentUser', JSON.stringify(user));
+    
+    alert('Password changed successfully!');
+    closeChangePassword();
+}

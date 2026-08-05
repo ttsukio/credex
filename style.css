@@ -1,3 +1,86 @@
+/* SCALE EVERYTHING DOWN */
+html {
+    font-size: 12.8px; 
+}
+
+.dashboard-grid {
+    gap: 1.5vw;
+}
+
+.chart-container-big {
+    width: min(300px, 25vw);
+    height: min(300px, 25vw);
+    max-width: 300px;
+    max-height: 300px;
+}
+
+.btn-action {
+    padding: 1vh 0.8vw;
+    font-size: clamp(10px, 1.2vw, 16px);
+}
+
+.btn-icon {
+    font-size: clamp(16px, 2.5vw, 26px);
+}
+
+.btn-text {
+    font-size: clamp(10px, 1.2vw, 16px);
+}
+
+.welcome-text {
+    font-size: clamp(12px, 1.2vw, 15px);
+}
+
+.welcome-username {
+    font-size: clamp(16px, 2.5vw, 22px);
+}
+
+.stat-value {
+    font-size: clamp(12px, 1.6vw, 15px);
+}
+
+.stat-label {
+    font-size: clamp(10px, 1vw, 12px);
+}
+
+.progress-numbers {
+    font-size: clamp(10px, 1vw, 12px);
+}
+
+.nav-left h1 {
+    font-size: 20px;
+}
+
+.nav-btn {
+    font-size: 18px;
+    padding: 4px 6px;
+}
+
+.nav-btn .nav-label {
+    font-size: 10px;
+}
+
+.popup-content {
+    padding: 20px;
+    max-width: 350px;
+}
+
+.popup-content h2 {
+    font-size: 18px;
+}
+
+.rank-number {
+    font-size: 38px;
+}
+
+.rank-card h1 {
+    font-size: 20px;
+}
+
+.analytics-card h1 {
+    font-size: 20px;
+}
+
 /* normal universal stuff */
 * {
     margin: 0;
@@ -68,6 +151,7 @@ body {
     align-items: center;
     gap: 6px;
     color: #2c3e50;
+    position: relative;
 }
 
 .nav-btn:hover {
@@ -81,12 +165,25 @@ body {
     max-width: 0;
     overflow: hidden;
     white-space: nowrap;
-    transition: max-width 0.3s;
+    transition: max-width 0.3s, opacity 0.3s;
     color: #2c3e50;
+    opacity: 0;
 }
 
 .nav-btn:hover .nav-label {
     max-width: 100px;
+    opacity: 1;
+}
+
+.nav-left a {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    transition: transform 0.3s;
+}
+
+.nav-left a:hover {
+    transform: scale(1.05);
 }
 
 /* login page */

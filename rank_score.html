@@ -24,7 +24,10 @@
 
     <div class="nav-bar">
         <div class="nav-left">
-            <a href="index.html"><h1>CREDEX</h1></a>
+            <a href="index.html">
+                <img src="credex_logo.png" alt="CREDEX Logo" style="height: 40px; width: auto;">
+                <h1>CREDEX</h1>
+            </a>
         </div>
         <div class="nav-right">
             <button onclick="window.location.href='rank_score.html'" class="nav-btn">
@@ -149,10 +152,52 @@
             </div>
 
             <div class="settings-section">
+                <h3>Change Password</h3>
+                <button onclick="showChangePassword()" style="background: linear-gradient(135deg, #3498db, #2ecc71); color: white; width: 100%; padding: 12px; border: none; border-radius: 25px; cursor: pointer; font-weight: 600;">
+                    🔑 Change Password
+                </button>
+            </div>
+
+            <div class="settings-section">
                 <h3>Account</h3>
                 <button onclick="logout()" class="logout-settings-btn">Logout</button>
                 <button onclick="deleteAccount()" style="background: #e74c3c; color: white; width: 100%; padding: 12px; border: none; border-radius: 25px; cursor: pointer; margin-top: 10px;">Delete All My Data</button>
             </div>
+
+            <div class="popup-buttons" style="margin-top: 20px;">
+                <button onclick="saveAndCloseSettings()" style="width: 100%;">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="change-password-popup" class="popup-overlay">
+        <div class="popup-content">
+            <h2>Change Password</h2>
+            
+            <div class="settings-section">
+                <label>Current Password:</label>
+                <input type="password" id="current-password" placeholder="Enter current password">
+                <a href="#" onclick="showHintOnChangePassword(); return false;" style="color: #9b59b6; font-size: 13px; display: block; margin-top: 5px;">Forgot password?</a>
+                <div id="hint-display-change" style="color: #7f8c8d; font-size: 13px; margin-top: 5px; display: none;"></div>
+            </div>
+
+            <div class="settings-section">
+                <label>New Password:</label>
+                <input type="password" id="new-password" placeholder="Enter new password">
+                <div style="color: #7f8c8d; font-size: 12px; margin-top: 5px;">Must be different from current password</div>
+            </div>
+
+            <div class="settings-section">
+                <label>Confirm New Password:</label>
+                <input type="password" id="confirm-new-password" placeholder="Confirm new password">
+            </div>
+
+            <div class="popup-buttons">
+                <button onclick="changePassword()" style="flex:1;">Change Password</button>
+                <button onclick="closeChangePassword()" style="flex:1;">Cancel</button>
+            </div>
+        </div>
+    </div>
 
             <div class="popup-buttons" style="margin-top: 20px;">
                 <button onclick="saveAndCloseSettings()" style="width: 100%;">Close</button>
