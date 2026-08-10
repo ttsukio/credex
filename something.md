@@ -53,3 +53,11 @@ firebase
 
 
 HELLO FIX THE DAMN LAYOUT? also get rid of the theme part
+
+
+
+
+
+
+year level can filter and hide form other thing shit
+credits from previous

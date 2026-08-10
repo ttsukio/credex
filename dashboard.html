@@ -159,6 +159,13 @@
             <label>Credits to remove:
                 <input type="number" id="subtract-credit-amount" min="1" max="7" value="4">
             </label>
+            <label>Grade:
+                <select id="subtract-grade-select">
+                    <option value="Achieved">Achieved</option>
+                    <option value="Merit">Merit</option>
+                    <option value="Excellence">Excellence</option>
+                </select>
+            </label>
             <div class="popup-buttons">
                 <button onclick="subtractCredit()">Subtract</button>
                 <button onclick="hideSubtractCreditPopup()">Cancel</button>
@@ -206,8 +213,8 @@
 
             <div class="settings-section">
                 <h3>Change Password</h3>
-                <button onclick="showChangePassword()" style="background: linear-gradient(135deg, #3498db, #2ecc71); color: white; width: 100%; padding: 12px; border: none; border-radius: 25px; cursor: pointer; font-weight: 600;">
-                    🔑 Change Password
+                <button onclick="showChangePassword()" class="settings-btn" style="background: linear-gradient(135deg, #9b59b6, #3498db); color: white; width: 100%; padding: 12px; border: none; border-radius: 25px; cursor: pointer; font-weight: 600;">
+                    Change Password
                 </button>
             </div>
 
@@ -267,10 +274,10 @@
 
     <div id="help-popup" class="popup-overlay">
         <div class="popup-content" style="text-align: center; max-width: 500px;">
-            <h2>help</h2>
+            <h2>Dashboard guide!</h2>
             <div id="help-content" style="margin: 20px 0; text-align: left; line-height: 1.6;"></div>
             <div class="popup-buttons">
-                <button onclick="closeHelp()" style="width: 100%;">Got it!</button>
+                <button onclick="closeHelp()" style="width: 100%;">Nice!</button>
             </div>
         </div>
     </div>

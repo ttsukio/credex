@@ -1,40 +1,12 @@
 // subjects list
 const NCEA_SUBJECTS = {
-    year11: [
-        "Science Extension", "Drama", "Dance", "Health", "Physical Education",
-        "Art", "Music", "Digital Technology", "French", "Maori", "Chinese",
-        "Materials Technology", "Processing Technology", "Religious Education",
-        "English", "Mathematics", "Science", "Social Studies"
-    ],
-    year12: [
-        "English", "Media Studies", "Biology", "Chemistry", "Physics",
-        "Calculus", "Statistics", "Accounting", "Economics", "Business Studies",
-        "Classical Studies", "Geography", "History", "Tourism", "Physical Education",
-        "Health", "Dance", "Drama", "Music", "Chinese", "French", "Te Reo Māori",
-        "Digital Technology", "Materials Technology", "Processing Technology",
-        "Art Design", "Art History", "Art Painting", "Art Photography", "Religious Education"
-    ],
-    year13: [
-        "Religious Education", "English", "Media Studies", "Biology",
-        "Chemistry", "Physics", "Calculus", "Statistics", "Accounting",
-        "Economics", "Business Studies", "Classical Studies", "Geography",
-        "History", "Tourism", "Physical Education", "Health",
-        "Dance", "Drama", "Performing Arts Technology", "Music", "Chinese", "French",
-        "Te Reo Māori", "Digital Technology", "Materials Technology", "Processing Technology",
-        "Art Design", "Art History", "Art Painting", "Art Photography"
-    ]
+    year11: ["Science Extension", "Drama", "Dance", "Health", "Physical Education", "Art", "Music", "Digital Technology", "French", "Maori", "Chinese", "Materials Technology", "Processing Technology", "Religious Education", "English", "Mathematics", "Science", "Social Studies"],
+    year12: ["English", "Media Studies", "Biology", "Chemistry", "Physics", "Calculus", "Statistics", "Accounting", "Economics", "Business Studies", "Classical Studies", "Geography", "History", "Tourism", "Physical Education", "Health", "Dance", "Drama", "Music", "Chinese", "French", "Te Reo Māori", "Digital Technology", "Materials Technology", "Processing Technology", "Art Design", "Art History", "Art Painting", "Art Photography", "Religious Education"],
+    year13: ["Religious Education", "English", "Media Studies", "Biology", "Chemistry", "Physics", "Calculus", "Statistics", "Accounting", "Economics", "Business Studies", "Classical Studies", "Geography", "History", "Tourism", "Physical Education", "Health", "Dance", "Drama", "Performing Arts Technology", "Music", "Chinese", "French", "Te Reo Māori", "Digital Technology", "Materials Technology", "Processing Technology", "Art Design", "Art History", "Art Painting", "Art Photography"]
 };
 
 // ue approved subjects
-const UE_APPROVED_SUBJECTS = [
-    "Accounting", "Biology", "Business Studies", "Calculus", "Chemistry",
-    "Chinese", "Classical Studies", "Dance", "Digital Technology", "Drama",
-    "Economics", "English", "French", "Geography", "Health", "History",
-    "Media Studies", "Music", "Physical Education", "Physics",
-    "Religious Education", "Statistics", "Te Reo Māori",
-    "Art Design", "Art History", "Art Painting", "Art Photography",
-    "Materials Technology", "Processing Technology"
-];
+const UE_APPROVED_SUBJECTS = ["Accounting", "Biology", "Business Studies", "Calculus", "Chemistry", "Chinese", "Classical Studies", "Dance", "Digital Technology", "Drama", "Economics", "English", "French", "Geography", "Health", "History", "Media Studies", "Music", "Physical Education", "Physics", "Religious Education", "Statistics", "Te Reo Māori", "Art Design", "Art History", "Art Painting", "Art Photography", "Materials Technology", "Processing Technology"];
 
 // badges
 const BADGES = [
@@ -42,10 +14,9 @@ const BADGES = [
     { id: 'silver', icon: '🥈', name: 'Silver', desc: '40 credits', target: 40 },
     { id: 'gold', icon: '🥇', name: 'Gold', desc: '60 credits', target: 60 },
     { id: 'platinum', icon: '💎', name: 'Platinum', desc: '80 credits', target: 80 },
-    { id: 'endorsement', icon: '⭐', name: 'Endorsement', desc: '50 Merit/Excellence', target: 50, type: 'endorsement' },
+    { id: 'endorsement', icon: '⭐', name: 'Endorsement', desc: '50 Merit/Excellence', target: 50, type: 'endorsement' }
 ];
 
-// variables
 let currentFilter = 'all';
 let currentYear = '13';
 let creditChart = null;
@@ -56,12 +27,10 @@ let pendingUsername = null;
 function handleYearChange() {
     const yearSelect = document.getElementById('year-level');
     currentYear = yearSelect.value;
-
     const ueFilterContainer = document.getElementById('ue-filter-container');
     if (ueFilterContainer) {
         ueFilterContainer.style.display = currentYear === '13' ? 'block' : 'none';
     }
-
     currentFilter = 'all';
     updateFilterButtons('all');
     filterSubjectsByYear();
@@ -70,16 +39,13 @@ function handleYearChange() {
 function filterSubjectsByYear() {
     const year = document.getElementById('year-level').value;
     const container = document.getElementById('subjects');
-
     let subjects = [];
     if (year === '11') subjects = [...NCEA_SUBJECTS.year11];
     else if (year === '12') subjects = [...NCEA_SUBJECTS.year12];
     else subjects = [...NCEA_SUBJECTS.year13];
-
     if (year === '13' && currentFilter === 'approved') {
         subjects = subjects.filter(subject => isUEApproved(subject));
     }
-
     container.innerHTML = subjects.map(subject => {
         const isSelected = selectedSubjectsSet.has(subject);
         if (year === '13' && isUEApproved(subject)) {
@@ -107,7 +73,6 @@ function filterSubjectsByUE(type) {
 function updateFilterButtons(active) {
     const allBtn = document.getElementById('ue-filter-all');
     const approvedBtn = document.getElementById('ue-filter-approved');
-
     if (allBtn && approvedBtn) {
         if (active === 'all') {
             allBtn.classList.add('active');
@@ -127,21 +92,17 @@ function searchSubjects() {
     const searchTerm = document.getElementById('subject-search')?.value.toLowerCase() || '';
     const container = document.getElementById('subjects');
     const year = document.getElementById('year-level').value;
-
     let subjects = [];
     if (year === '11') subjects = [...NCEA_SUBJECTS.year11];
     else if (year === '12') subjects = [...NCEA_SUBJECTS.year12];
     else subjects = [...NCEA_SUBJECTS.year13];
-
     if (year === '13' && currentFilter === 'approved') {
         subjects = subjects.filter(subject => isUEApproved(subject));
     }
-
     let filtered = subjects;
     if (searchTerm !== '') {
         filtered = subjects.filter(subject => subject.toLowerCase().includes(searchTerm));
     }
-
     container.innerHTML = filtered.map(subject => {
         const isSelected = selectedSubjectsSet.has(subject);
         if (year === '13' && isUEApproved(subject)) {
@@ -164,7 +125,6 @@ function displaySubjects() {
     const year = document.getElementById('year-level')?.value || '13';
     currentYear = year;
     handleYearChange();
-
     const searchInput = document.getElementById('subject-search');
     if (searchInput) {
         searchInput.removeEventListener('input', searchSubjects);
@@ -224,29 +184,23 @@ async function hashPassword(password) {
 async function signup() {
     const username = document.getElementById('username')?.value;
     const password = document.getElementById('password')?.value;
-
     if (!username || !password) {
         alert('Please enter a username and password!');
         return;
     }
-    
-    // username max length
     if (username.length > 30) {
         alert('Username cannot be longer than 30 characters');
         return;
     }
-    
     if (password.length > 50) {
         alert('Password cannot be longer than 50 characters');
         return;
     }
-
     try {
         if (await getUserFromFirebase(username)) {
             alert('Username already exists!');
             return;
         }
-
         const newUser = {
             username, password: await hashPassword(password),
             createdAt: new Date().toISOString(),
@@ -255,43 +209,32 @@ async function signup() {
             hasLiteracyNumeracy: false,
             passwordHint: null
         };
-
         pendingUsername = username;
         localStorage.setItem('pendingUser', JSON.stringify(newUser));
         document.getElementById('hint-popup').style.display = 'flex';
-
     } catch (error) {
         alert('Signup error: ' + error.message);
     }
 }
+
 async function login() {
     const username = document.getElementById('username')?.value;
     const password = document.getElementById('password')?.value;
-
     if (!username || !password) {
         alert('Please enter your username and password!');
         return;
     }
-
     const user = await getUserFromFirebase(username);
     if (!user) { alert('Username not found!'); return; }
-
     if (user.password !== await hashPassword(password)) {
         alert('Incorrect password!');
         return;
     }
-
     localStorage.setItem('currentUser', JSON.stringify(user));
     window.location.href = 'dashboard.html';
 }
 
 // password hint
-
-function createHint() {
-    document.getElementById('hint-input-container').style.display = 'block';
-    document.querySelector('#hint-popup .popup-buttons')?.remove();
-}
-
 function saveHint() {
     const hint = document.getElementById('password-hint-input').value.trim();
     if (!hint) {
@@ -302,7 +245,6 @@ function saveHint() {
         alert('Hint must be 10 words or less');
         return;
     }
-
     const pendingUser = JSON.parse(localStorage.getItem('pendingUser'));
     if (pendingUser) {
         pendingUser.passwordHint = hint;
@@ -321,16 +263,13 @@ async function saveUserAndProceed(userData) {
 // save subjects
 async function saveSubjectsAndGoToDashboard() {
     const selectedSubjects = Array.from(selectedSubjectsSet);
-
     if (selectedSubjects.length === 0) {
         alert('Please select at least one subject!');
         return;
     }
-
     const yearLevel = document.getElementById('year-level').value;
     const hasLiteracyNumeracy = document.getElementById('literacy-numeracy').checked;
     const currentUser = JSON.parse(localStorage.getItem('currentUser'));
-
     currentUser.subjects = selectedSubjects;
     currentUser.yearLevel = yearLevel;
     currentUser.hasLiteracyNumeracy = hasLiteracyNumeracy;
@@ -338,7 +277,6 @@ async function saveSubjectsAndGoToDashboard() {
         subject: "Literacy/Numeracy", credits: 20, grade: "Literacy",
         date: new Date().toLocaleDateString()
     }] : [];
-
     await saveUserToFirebase(currentUser);
     localStorage.setItem('currentUser', JSON.stringify(currentUser));
     window.location.href = 'dashboard.html';
@@ -355,7 +293,6 @@ function loadDashboardUser(userData) {
 function loadSubjectsOnDashboard(userData) {
     const subjectsDisplay = document.getElementById('subjects-display');
     if (!userData || !subjectsDisplay) return;
-
     if (userData.subjects?.length) {
         let subjectCredits = {};
         userData.credits?.forEach(credit => {
@@ -367,7 +304,6 @@ function loadSubjectsOnDashboard(userData) {
             else if (credit.grade === 'Merit') subjectCredits[credit.subject].merit += credit.credits;
             else if (credit.grade === 'Achieved') subjectCredits[credit.subject].achieved += credit.credits;
         });
-
         subjectsDisplay.innerHTML = userData.subjects.map(subject => {
             let data = subjectCredits[subject] || { total: 0, excellence: 0, merit: 0, achieved: 0 };
             return `<div class="subject-tag" title="Excellence: ${data.excellence} | Merit: ${data.merit} | Achieved: ${data.achieved}">
@@ -381,17 +317,14 @@ function loadSubjectsOnDashboard(userData) {
 
 function loadUEProgress(userData) {
     if (userData.yearLevel !== '13') return null;
-
     const approvedCredits = {};
     let subjectsComplete = 0;
-
     userData.credits.forEach(credit => {
         if (UE_APPROVED_SUBJECTS.includes(credit.subject) && credit.grade !== 'Literacy') {
             if (!approvedCredits[credit.subject]) approvedCredits[credit.subject] = 0;
             approvedCredits[credit.subject] += credit.credits;
         }
     });
-
     const subjectList = [];
     for (let subject in approvedCredits) {
         const credits = approvedCredits[subject];
@@ -399,14 +332,11 @@ function loadUEProgress(userData) {
         if (isComplete) subjectsComplete++;
         subjectList.push({ subject, credits, isComplete });
     }
-
     subjectList.sort((a, b) => b.credits - a.credits);
     return { subjectsComplete, subjectList };
 }
 
 function loadCredits(userData) {
-    console.log('loadCredits called with:', userData);
-    
     const currentEl = document.getElementById('current-credits');
     const goalEl = document.getElementById('goal-credits');
     const progressEl = document.getElementById('credit-progress');
@@ -416,27 +346,17 @@ function loadCredits(userData) {
     const meritEl = document.getElementById('merit-total');
     const achievedEl = document.getElementById('achieved-total');
     const totalEl = document.getElementById('total-credits');
-
-    if (!userData || !currentEl || !progressEl) {
-        console.log('Missing data or elements:', { userData, currentEl, progressEl });
-        return;
-    }
-
+    if (!userData || !currentEl || !progressEl) return;
     userData.credits = userData.credits || [];
-
     let totals = { total: 0, literacy: 0, achieved: 0, merit: 0, excellence: 0 };
-
     userData.credits.forEach(credit => {
         totals.total += credit.credits;
         totals[credit.grade.toLowerCase()] += credit.credits;
     });
-
     const goal = 80;
     currentEl.textContent = totals.total;
     if (goalEl) goalEl.textContent = goal;
-
     progressEl.style.width = Math.min((totals.total / goal) * 100, 100) + '%';
-
     if (totals.total > 0) {
         let stops = [], pos = 0;
         [
@@ -455,15 +375,12 @@ function loadCredits(userData) {
     } else {
         progressEl.style.background = '#ecf0f1';
     }
-
     if (passEl) {
         passEl.textContent = `${Math.max(0, goal - totals.total)} credits to pass the year`;
     }
-
     if (endorseEl && userData.endorsementGoal) {
         let meritExcellence = userData.credits.reduce((sum, c) =>
             sum + (c.grade === "Merit" || c.grade === "Excellence" ? c.credits : 0), 0);
-
         if (userData.endorsementGoal === 'Excellence') {
             let excellence = userData.credits.reduce((sum, c) =>
                 sum + (c.grade === "Excellence" ? c.credits : 0), 0);
@@ -472,32 +389,27 @@ function loadCredits(userData) {
             endorseEl.textContent = `${Math.max(0, 50 - meritExcellence)} credits until ${userData.endorsementGoal} endorsement`;
         }
     }
-
     if (excellenceEl) excellenceEl.textContent = totals.excellence;
     if (meritEl) meritEl.textContent = totals.merit;
     if (achievedEl) achievedEl.textContent = totals.achieved;
     if (totalEl) totalEl.textContent = totals.total;
-
     createOrUpdateChart(userData);
     loadBadges();
     checkNewBadges(userData);
-    }
+}
+
 // chart
 function createOrUpdateChart(userData) {
     const ctx = document.getElementById('credit-chart')?.getContext('2d');
     if (!userData?.credits || !ctx) return;
-
     let counts = { achieved: 0, merit: 0, excellence: 0, literacy: 0 };
-
     userData.credits.forEach(credit => {
         if (credit.grade === "Achieved") counts.achieved += credit.credits;
         else if (credit.grade === "Merit") counts.merit += credit.credits;
         else if (credit.grade === "Excellence") counts.excellence += credit.credits;
         else if (credit.grade === "Literacy") counts.literacy += credit.credits;
     });
-
     if (creditChart) creditChart.destroy();
-
     creditChart = new Chart(ctx, {
         type: 'pie',
         data: {
@@ -526,12 +438,7 @@ function createOrUpdateChart(userData) {
                 }
             },
             layout: {
-                padding: {
-                    bottom: 10,
-                    top: 10,
-                    left: 10,
-                    right: 10
-                }
+                padding: { bottom: 10, top: 10, left: 10, right: 10 }
             }
         }
     });
@@ -541,8 +448,10 @@ function createOrUpdateChart(userData) {
 function populateSubjectDropdown() {
     const select = document.getElementById('subject-select');
     const user = JSON.parse(localStorage.getItem('currentUser'));
-    if (select && user?.subjects) {
+    if (select && user?.subjects && user.subjects.length > 0) {
         select.innerHTML = user.subjects.map(s => `<option value="${s}">${s}</option>`).join('');
+    } else if (select) {
+        select.innerHTML = '<option value="">No subjects selected</option>';
     }
 }
 
@@ -559,13 +468,17 @@ async function addCredit() {
     const subject = document.getElementById('subject-select').value;
     const credits = parseInt(document.getElementById('credit-amount').value);
     const grade = document.getElementById('grade-select').value;
-
-    if (!subject || !credits) { alert('Please fill all fields'); return; }
-
+    if (!subject || !credits) { 
+        alert('Please fill all fields'); 
+        return; 
+    }
     const user = JSON.parse(localStorage.getItem('currentUser'));
+    if (!user) {
+        alert('Please log in first');
+        return;
+    }
     user.credits = user.credits || [];
     user.credits.push({ subject, credits, grade, date: new Date().toLocaleDateString() });
-
     const soundMap = {
         'Excellence': 'excellence-sound',
         'Merit': 'merit-sound',
@@ -579,10 +492,8 @@ async function addCredit() {
             sound.play().catch(e => console.log('Sound error:', e));
         }
     }
-
     await saveUserToFirebase(user);
     localStorage.setItem('currentUser', JSON.stringify(user));
-
     hideAddCreditPopup();
     showSuccessPopup(credits, grade, subject);
     loadCredits(user);
@@ -600,38 +511,64 @@ function populateSubtractSubjectDropdown() {
     const select = document.getElementById('subtract-subject-select');
     const user = JSON.parse(localStorage.getItem('currentUser'));
     if (!select || !user?.credits) return;
-
-    let totals = {};
-    user.credits.forEach(c => totals[c.subject] = (totals[c.subject] || 0) + c.credits);
-
-    select.innerHTML = '<option value="">Select a subject</option>' +
-        Object.keys(totals).sort().map(s => `<option value="${s}">${s} (${totals[s]} credits)</option>`).join('');
+    let subjectData = {};
+    user.credits.forEach(credit => {
+        if (!subjectData[credit.subject]) {
+            subjectData[credit.subject] = { Excellence: 0, Merit: 0, Achieved: 0 };
+        }
+        subjectData[credit.subject][credit.grade] += credit.credits;
+    });
+    let options = '<option value="">Select a subject</option>';
+    Object.keys(subjectData).sort().forEach(subject => {
+        const grades = subjectData[subject];
+        let gradeText = [];
+        if (grades.Excellence > 0) gradeText.push(`E=${grades.Excellence}`);
+        if (grades.Merit > 0) gradeText.push(`M=${grades.Merit}`);
+        if (grades.Achieved > 0) gradeText.push(`A=${grades.Achieved}`);
+        const total = grades.Excellence + grades.Merit + grades.Achieved;
+        options += `<option value="${subject}">${subject} (${gradeText.join(', ')})</option>`;
+    });
+    select.innerHTML = options;
 }
 
 async function subtractCredit() {
     const subject = document.getElementById('subtract-subject-select').value;
     const remove = parseInt(document.getElementById('subtract-credit-amount').value);
-
-    if (!subject || !remove) { alert('Please fill all fields'); return; }
-
-    const user = JSON.parse(localStorage.getItem('currentUser'));
-    if (!user.credits?.length) { alert('No credits to subtract!'); return; }
-
-    let total = user.credits.filter(c => c.subject === subject).reduce((s, c) => s + c.credits, 0);
-    if (total < remove) { alert(`Only have ${total} credits in ${subject}!`); return; }
-
-    let remaining = remove, newCredits = [];
-    for (let credit of user.credits) {
-        if (credit.subject === subject && remaining > 0) {
-            if (credit.credits <= remaining) remaining -= credit.credits;
-            else { credit.credits -= remaining; remaining = 0; newCredits.push(credit); }
-        } else newCredits.push(credit);
+    const grade = document.getElementById('subtract-grade-select').value;
+    if (!subject || !remove) { 
+        alert('Please fill all fields'); 
+        return; 
     }
-
+    const user = JSON.parse(localStorage.getItem('currentUser'));
+    if (!user.credits?.length) { 
+        alert('No credits to subtract!'); 
+        return; 
+    }
+    let total = user.credits
+        .filter(c => c.subject === subject && c.grade === grade)
+        .reduce((s, c) => s + c.credits, 0);
+    if (total < remove) { 
+        alert(`Only have ${total} ${grade} credits in ${subject}!`); 
+        return; 
+    }
+    let remaining = remove;
+    let newCredits = [];
+    for (let credit of user.credits) {
+        if (credit.subject === subject && credit.grade === grade && remaining > 0) {
+            if (credit.credits <= remaining) {
+                remaining -= credit.credits;
+            } else {
+                credit.credits -= remaining;
+                remaining = 0;
+                newCredits.push(credit);
+            }
+        } else {
+            newCredits.push(credit);
+        }
+    }
     user.credits = newCredits;
     await saveUserToFirebase(user);
     localStorage.setItem('currentUser', JSON.stringify(user));
-
     hideSubtractCreditPopup();
     loadCredits(user);
     createOrUpdateChart(user);
@@ -675,17 +612,14 @@ function showSettings() {
     const user = JSON.parse(localStorage.getItem('currentUser'));
     const c1 = localStorage.getItem('gradientColor1') || '#9b59b6';
     const c2 = localStorage.getItem('gradientColor2') || '#3498db';
-
     if (user) {
         let goal = document.getElementById('settings-endorsement-goal');
         if (goal) goal.value = user.endorsementGoal || 'Excellence';
     }
-
     let color1 = document.getElementById('gradient-color1');
     let color2 = document.getElementById('gradient-color2');
     if (color1) color1.value = c1;
     if (color2) color2.value = c2;
-
     loadSubjectsInSettings();
     document.getElementById('settings-popup').style.display = 'flex';
 }
@@ -696,18 +630,15 @@ function saveAndCloseSettings() {
     const user = JSON.parse(localStorage.getItem('currentUser'));
     const c1 = document.getElementById('gradient-color1').value;
     const c2 = document.getElementById('gradient-color2').value;
-
     document.body.style.background = `linear-gradient(135deg, ${c1}, ${c2})`;
     localStorage.setItem('gradientColor1', c1);
     localStorage.setItem('gradientColor2', c2);
-
     if (user) {
         user.endorsementGoal = document.getElementById('settings-endorsement-goal').value;
         saveUserToFirebase(user);
         localStorage.setItem('currentUser', JSON.stringify(user));
         loadCredits(user);
     }
-
     document.getElementById('settings-popup').style.display = 'none';
 }
 
@@ -716,17 +647,14 @@ function loadSubjectsInSettings() {
     const container = document.getElementById('settings-subjects-list');
     const select = document.getElementById('settings-subject-select');
     if (!user || !container || !select) return;
-
     container.innerHTML = user.subjects?.length ? user.subjects.map(s =>
         `<div style="display:flex;justify-content:space-between;align-items:center;padding:5px;margin:3px 0;background:#f8f9fa;border-radius:5px;">
             <span>${s}</span>
             <button onclick="removeSubject('${s}')" style="background:#e74c3c;color:white;border:none;border-radius:5px;width:25px;height:25px;cursor:pointer;">✕</button>
         </div>`
     ).join('') : '<p style="color:#7f8c8d;text-align:center;">No subjects selected</p>';
-
     const allSubjects = [...NCEA_SUBJECTS.year11, ...NCEA_SUBJECTS.year12, ...NCEA_SUBJECTS.year13];
     const uniqueSubjects = [...new Set(allSubjects)];
-
     select.innerHTML = '<option value="">Add subject...</option>' +
         uniqueSubjects.filter(s => !user.subjects?.includes(s))
             .map(s => `<option value="${s}">${s}</option>`).join('');
@@ -735,7 +663,6 @@ function loadSubjectsInSettings() {
 async function addSubjectFromSettings() {
     const subject = document.getElementById('settings-subject-select').value;
     if (!subject) { alert('Select a subject to add'); return; }
-
     const user = JSON.parse(localStorage.getItem('currentUser'));
     user.subjects = user.subjects || [];
     if (!user.subjects.includes(subject)) {
@@ -760,12 +687,9 @@ async function removeSubject(subject) {
 
 async function deleteAccount() {
     const confirmed = confirm('This will delete all your credits and data. Are you reallyyy sure?');
-
     if (!confirmed) return;
-
     const currentUser = JSON.parse(localStorage.getItem('currentUser'));
     if (!currentUser) return;
-
     try {
         await db.collection('users').doc(currentUser.username).delete();
         localStorage.removeItem('currentUser');
@@ -788,12 +712,10 @@ function exportCSV() {
         alert('No credits to export!');
         return;
     }
-
     let rows = [['Subject', 'Credits', 'Grade', 'Date']];
     user.credits.forEach(credit => {
         rows.push([credit.subject, credit.credits, credit.grade, credit.date]);
     });
-
     let csv = rows.map(row => row.join(',')).join('\n');
     let blob = new Blob([csv], { type: 'text/csv' });
     let url = window.URL.createObjectURL(blob);
@@ -808,16 +730,13 @@ function exportCSV() {
 function loadRankScore() {
     const user = JSON.parse(localStorage.getItem('currentUser'));
     if (!user?.credits) return;
-
     let ex = 0, me = 0, ac = 0;
     user.credits.forEach(c => {
         if (c.grade === "Excellence") ex += c.credits;
         else if (c.grade === "Merit") me += c.credits;
         else if (c.grade === "Achieved") ac += c.credits;
     });
-
     let exPts = ex * 4, mePts = me * 3, acPts = ac * 2, total = exPts + mePts + acPts;
-
     let els = {
         num: document.querySelector('.rank-number'),
         ex: document.getElementById('rank-excellence'),
@@ -828,7 +747,6 @@ function loadRankScore() {
         acPts: document.getElementById('achieved-points'),
         total: document.getElementById('rank-total')
     };
-
     if (els.num) els.num.textContent = total;
     if (els.ex) els.ex.textContent = ex;
     if (els.me) els.me.textContent = me;
@@ -845,41 +763,38 @@ function loadAnalytics() {
     const container = document.getElementById('analytics-content');
     const ueContainer = document.getElementById('ue-analytics-container');
     const ueContent = document.getElementById('ue-analytics-content');
-
     if (!user || !container) return;
-
     if (!user.credits || user.credits.length === 0) {
         container.innerHTML = '<p style="text-align:center; padding: 40px; color: #7f8c8d;">No credits added yet</p>';
         if (ueContainer) ueContainer.style.display = 'none';
         return;
     }
-
     let subjectData = {};
     user.credits.forEach(credit => {
         if (!subjectData[credit.subject]) {
-            subjectData[credit.subject] = { excellence: 0, merit: 0, achieved: 0, total: 0 };
+            subjectData[credit.subject] = { excellence: 0, merit: 0, achieved: 0, literacy: 0, total: 0 };
         }
         if (credit.grade === 'Excellence') subjectData[credit.subject].excellence += credit.credits;
         else if (credit.grade === 'Merit') subjectData[credit.subject].merit += credit.credits;
         else if (credit.grade === 'Achieved') subjectData[credit.subject].achieved += credit.credits;
+        else if (credit.grade === 'Literacy') subjectData[credit.subject].literacy += credit.credits;
         subjectData[credit.subject].total += credit.credits;
     });
-
     let sorted = Object.keys(subjectData).sort((a, b) => subjectData[b].total - subjectData[a].total);
     let maxTotal = sorted.length > 0 ? subjectData[sorted[0]].total : 1;
     let grandTotal = user.credits.reduce((sum, c) => sum + c.credits, 0);
-
     let html = '';
     sorted.forEach(subject => {
         let data = subjectData[subject];
+        let litPercent = (data.literacy / maxTotal) * 100;
         let exPercent = (data.excellence / maxTotal) * 100;
         let merPercent = (data.merit / maxTotal) * 100;
         let achPercent = (data.achieved / maxTotal) * 100;
-
         html += `
             <div class="analytics-subject">
                 <span class="subject-name">${subject}</span>
                 <div class="analytics-bar-container">
+                    <div class="analytics-bar-literacy" style="width: ${litPercent}%;"></div>
                     <div class="analytics-bar-excellence" style="width: ${exPercent}%;"></div>
                     <div class="analytics-bar-merit" style="width: ${merPercent}%;"></div>
                     <div class="analytics-bar-achieved" style="width: ${achPercent}%;"></div>
@@ -887,35 +802,30 @@ function loadAnalytics() {
                 <span class="subject-total">${data.total}</span>
             </div>
             <div class="analytics-grade-breakdown" style="margin-top: -5px; margin-bottom: 10px; padding-left: 20px;">
+                <span>🟤 Lit: ${data.literacy}</span>
                 <span>🟡 E: ${data.excellence}</span>
                 <span>🔵 M: ${data.merit}</span>
                 <span>🟢 A: ${data.achieved}</span>
             </div>
         `;
     });
-
     html += `<div class="analytics-total-credits">Total Credits Across All Subjects: ${grandTotal}</div>`;
     container.innerHTML = html;
-
-    // ue analytics for year 13 only
+    // UE Analytics - Year 13 only
     if (user.yearLevel === '13' && ueContainer && ueContent) {
         ueContainer.style.display = 'block';
-
         let approvedCredits = {};
         let ueTotal = 0;
         let ueCompleted = 0;
-
         user.credits.forEach(credit => {
             if (UE_APPROVED_SUBJECTS.includes(credit.subject) && credit.grade !== 'Literacy') {
                 if (!approvedCredits[credit.subject]) approvedCredits[credit.subject] = 0;
                 approvedCredits[credit.subject] += credit.credits;
             }
         });
-
         let ueHtml = '';
         let completedSubjects = [];
         let incompleteSubjects = [];
-
         for (let subject in approvedCredits) {
             ueTotal++;
             let credits = approvedCredits[subject];
@@ -925,17 +835,13 @@ function loadAnalytics() {
             if (isComplete) completedSubjects.push(data);
             else incompleteSubjects.push(data);
         }
-
         completedSubjects.sort((a, b) => b.credits - a.credits);
         incompleteSubjects.sort((a, b) => b.credits - a.credits);
         let allSubjects = [...completedSubjects, ...incompleteSubjects];
-
         let statusText = ueCompleted >= 3 ? '✅ You meet the UE approved subjects requirement!' : `❌ Need ${3 - ueCompleted} more approved subject${3 - ueCompleted > 1 ? 's' : ''} with 14 credits`;
         let statusColor = ueCompleted >= 3 ? '#2ecc71' : '#e74c3c';
-
         ueHtml += `<div class="ue-analytics-status" style="background: ${statusColor}20; color: ${statusColor}; border: 1px solid ${statusColor};">${statusText}</div>`;
         ueHtml += `<div style="font-size: 14px; margin-bottom: 10px; color: #2c3e50;">${ueCompleted}/3 Approved Subjects Complete</div>`;
-
         allSubjects.forEach(subj => {
             ueHtml += `
                 <div class="ue-analytics-item">
@@ -944,12 +850,10 @@ function loadAnalytics() {
                 </div>
             `;
         });
-
         if (incompleteSubjects.length > 0) {
             let closest = incompleteSubjects[0];
             ueHtml += `<div style="margin-top: 10px; font-size: 13px; color: #7f8c8d;">Closest to completion: ${closest.subject} (${closest.credits}/14 credits)</div>`;
         }
-
         ueContent.innerHTML = ueHtml;
     } else if (ueContainer) {
         ueContainer.style.display = 'none';
@@ -961,16 +865,13 @@ function loadBadges() {
     const user = JSON.parse(localStorage.getItem('currentUser'));
     const container = document.getElementById('badges-container');
     if (!user || !container) return;
-
     let total = 0;
     let meritExcellence = 0;
     user.credits.forEach(credit => {
         total += credit.credits;
         if (credit.grade === 'Merit' || credit.grade === 'Excellence') meritExcellence += credit.credits;
     });
-
     let earnedBadges = JSON.parse(localStorage.getItem('earnedBadges') || '[]');
-
     let badges = [
         { id: 'bronze', icon: '🥉', name: 'Bronze', desc: '20 credits', unlocked: total >= 20 },
         { id: 'silver', icon: '🥈', name: 'Silver', desc: '40 credits', unlocked: total >= 40 },
@@ -978,7 +879,6 @@ function loadBadges() {
         { id: 'platinum', icon: '💎', name: 'Platinum', desc: '80 credits', unlocked: total >= 80 },
         { id: 'endorsement', icon: '⭐', name: 'Endorsement', desc: '50 Merit/Excellence', unlocked: meritExcellence >= 50 },
     ];
-
     let html = badges.map(b => `
         <div class="badge-item ${b.unlocked ? 'unlocked' : 'locked'}">
             <span class="badge-icon">${b.icon}</span>
@@ -987,23 +887,19 @@ function loadBadges() {
             ${b.unlocked && !earnedBadges.includes(b.id) ? '<span style="color:#f1c40f;font-size:12px;">✨ NEW!</span>' : ''}
         </div>
     `).join('');
-
     container.innerHTML = html;
 }
 
 function checkNewBadges(userData) {
     if (!userData) return;
-
     let total = 0;
     let meritExcellence = 0;
     userData.credits.forEach(credit => {
         total += credit.credits;
         if (credit.grade === 'Merit' || credit.grade === 'Excellence') meritExcellence += credit.credits;
     });
-
     let earnedBadges = JSON.parse(localStorage.getItem('earnedBadges') || '[]');
-    let newBadge = null;
-
+    let newBadges = [];
     BADGES.forEach(badge => {
         let unlocked = false;
         if (badge.type === 'endorsement') {
@@ -1011,24 +907,20 @@ function checkNewBadges(userData) {
         } else {
             unlocked = total >= badge.target;
         }
-
         if (unlocked && !earnedBadges.includes(badge.id)) {
             earnedBadges.push(badge.id);
-            newBadge = badge;
+            newBadges.push(badge);
         }
     });
-
     localStorage.setItem('earnedBadges', JSON.stringify(earnedBadges));
-
-    if (newBadge) {
-        showBadgeUnlock(newBadge);
-    }
+    newBadges.forEach(badge => {
+        showBadgeUnlock(badge);
+    });
 }
 
 function showBadgeUnlock(badge) {
     const existing = document.getElementById('badge-flash');
     if (existing) existing.remove();
-
     const flash = document.createElement('div');
     flash.id = 'badge-flash';
     flash.style.cssText = `
@@ -1054,12 +946,10 @@ function showBadgeUnlock(badge) {
         <button onclick="document.getElementById('badge-flash').remove()" style="margin-top: 20px; padding: 10px 30px; border: none; border-radius: 25px; background: linear-gradient(135deg, #9b59b6, #3498db); color: white; font-weight: 600; cursor: pointer;">Awesome!</button>
     `;
     document.body.appendChild(flash);
-
     setTimeout(() => {
         flash.style.opacity = '1';
         flash.style.transform = 'translate(-50%, -50%) scale(1)';
     }, 100);
-
     setTimeout(() => {
         flash.style.opacity = '0';
         flash.style.transform = 'translate(-50%, -50%) scale(0.8)';
@@ -1071,42 +961,46 @@ function showBadgeUnlock(badge) {
 function showHelp() {
     const content = document.getElementById('help-content');
     const path = window.location.pathname;
-
     let html = '';
     if (path.includes('index.html')) {
-        html = '<h3>Login Page</h3><ul><li>Login: Enter username/password, click Login</li><li>Sign Up: First time? Click Sign Up</li><li>Forgot Password: Click the link (too bad!)</li></ul>';
+        html = '<h3>Login Page</h3><ul><li>Login: Enter username/password, click login</li><li>Sign Up: Create a username and password and then click sign up</li><li>Forgot Password: Enter username to see what hint you left your past self...</li></ul>';
     } else if (path.includes('subjects.html')) {
-        html = '<h3>Subject Selection</h3><ul><li>Year Level: Select your year</li><li>Search: Type to filter subjects</li><li>Literacy Credits: Check if you have 20 already</li><li>Choose Subjects: Click subjects to select</li><li>Start Tracking: Click button when done</li><li>UE Badge: 🎓 means the subject counts for University Entrance (Year 13 only)</li></ul>';
+        html = '<h3>Subject Selection</h3><ul><li>Year Level: Select your year: 11, 12 or 13</li><li>Search: Type in the subject to find it easily</li><li>Literacy Credits: Check this box if you have earned them</li><li>Choose Subjects: Click subjects to select them</li><li>Start Tracking: Click this if you are done selecting (you can change subjects later)</li><li>Green tag thing: UE badge, means the subject counts for University Entrance (Year 13 only)</li></ul>';
     } else if (path.includes('dashboard.html')) {
         html = `
-            <h3>Dashboard</h3>
+            <h3>Dashboard!</h3>
             <ul>
-                <li>Progress Bar: Shows total credits (80 to pass)</li>
-                <li>Stats: Breakdown by grade</li>
-                <li>Pie Chart: Visual representation</li>
-                <li>Add Credits: + button</li>
-                <li>Subtract Credits: - button</li>
-                <li>Settings: Gear icon to customize</li>
-                <li>UE Progress: Shows how close you are to 3 approved subjects (Year 13 only)</li>
-            </ul>
-            <h3 style="margin-top: 15px;">What is UE (University Entrance)?</h3>
+                <li>Progress Bar (bar looking thing on the left side): Shows total credits earned</li>
+                <li>Stats (underneath the progress bar): Breakdown of credits by grade + total</li>
+                <li>Pie Chart (middle of the page): Shows credits in a pie chart form</li>
+                <li>Add Credits (+ button): Add your credits by amount and grade</li>
+                <li>Subtract Credits (- button): Subtract your credits by amount and grade</li>
+                <li>Brief credit overview (bottom row): hover over and see what it does</li>
+
+            <h3 style="margin-top: 15px;">Navigation bar (entire top row)</h3>
             <ul>
-                <li>UE is the minimum requirement to study at a New Zealand university</li>
-                <li>NCEA Level 3 Certificate - 60 credits at Level 3</li>
-                <li>3 Approved Subjects - 14 credits in each (42 total)</li>
-                <li>UE Literacy - 10 credits (Reading + Writing)</li>
-                <li>UE Numeracy - 10 credits at Level 1 or above</li>
+                <li>Settings (gear icon in the top right): customize your page</li>
+                <li>Achievement Badges (trophy icon in the top right): view your achievements</li>
+                <li>Analytics (graph icon in the top right): full overview of earned credits so far</li>
+                <li>Rank score (chart icon in the top right): view your current rank score</li>
             </ul>
-            <p style="font-style: italic; margin-top: 10px;">Source: NZQA Official Website</p>
         `;
     } else if (path.includes('rank_score.html')) {
-        html = '<h3>Rank Score</h3><ul><li>Rank Score: Calculated from your credits</li><li>Excellence = 4 points</li><li>Merit = 3 points</li><li>Achieved = 2 points</li><li>Higher rank score = better university options</li></ul>';
+        html = `
+            <ul>
+                <li>Excellence = 4 points per credit</li>
+                <li>Merit = 3 points per credit</li>
+                <li>Achieved = 2 points per credit</li>
+                <li>Literacy/Numeracy credits don't count towards rank score</li>
+                <li>Rank scores use your best 80 credits across all NCEA approved subjects</li>
+                <li>Some univeristy pathways are locked behind rank score requirements, use this to figure out if you have a high enough score</li>
+            </ul>
+        `;
     } else if (path.includes('analytics.html')) {
-        html = '<h3>Analytics</h3><ul><li>Shows breakdown of credits per subject</li><li>Bars show Excellence, Merit, and Achieved credits</li><li>Year 13 users see UE progress below</li></ul>';
+        html = '<h3>Analytics</h3><ul><li>Shows breakdown of credits per subject</li><li>Bars show Excellence, Merit, and Achieved credits</li><li>Yellow: Excellence, Blue: Merit, Green: Achieved</li><li>Year 13 users can see UE progress below</li></ul>';
     } else if (path.includes('badges.html')) {
         html = '<h3>Badges</h3><ul><li>Collect badges as you reach milestones</li><li>Bronze: 20 credits</li><li>Silver: 40 credits</li><li>Gold: 60 credits</li><li>Platinum: 80 credits</li><li>Endorsement: 50 Merit/Excellence credits</li></ul>';
     }
-
     content.innerHTML = html;
     document.getElementById('help-popup').style.display = 'flex';
 }
@@ -1126,11 +1020,9 @@ function getHint() {
         alert('Please enter your username');
         return;
     }
-    
     getUserFromFirebase(username).then(user => {
         const hintResult = document.getElementById('hint-result');
         const hintText = document.getElementById('hint-text');
-        
         if (!user) {
             hintText.textContent = '❌ Username not found';
             hintResult.style.display = 'block';
@@ -1138,13 +1030,11 @@ function getHint() {
             hintResult.style.border = '1px solid #e74c3c';
             return;
         }
-        
         if (user.passwordHint) {
             hintText.textContent = `"${user.passwordHint}"`;
         } else {
             hintText.textContent = 'No password hint set for this account.';
         }
-        
         hintResult.style.display = 'block';
         hintResult.style.background = 'rgba(46, 204, 113, 0.1)';
         hintResult.style.border = '1px solid #2ecc71';
@@ -1161,21 +1051,17 @@ function closeForgotPassword() {
 document.addEventListener('DOMContentLoaded', async function() {
     const user = JSON.parse(localStorage.getItem('currentUser'));
     const path = window.location.pathname;
-
     const savedC1 = localStorage.getItem('gradientColor1');
     const savedC2 = localStorage.getItem('gradientColor2');
     document.body.style.background = (savedC1 && savedC2) ? `linear-gradient(135deg, ${savedC1}, ${savedC2})` : 'linear-gradient(135deg, #9b59b6 0%, #3498db 100%)';
-
     if (path.includes('index.html') && user) {
         window.location.href = 'dashboard.html';
         return;
     }
-
     if ((path.includes('dashboard.html') || path.includes('subjects.html')) && !user) {
         window.location.href = 'index.html';
         return;
     }
-
     if (path.includes('dashboard.html') && user) {
         try {
             let fbUser = await getUserFromFirebase(user.username);
@@ -1201,7 +1087,6 @@ document.addEventListener('DOMContentLoaded', async function() {
             loadBadges();
         }
     }
-
     if (path.includes('subjects.html')) displaySubjects();
     if (path.includes('rank_score.html')) loadRankScore();
     if (path.includes('analytics.html')) loadAnalytics();
@@ -1227,7 +1112,6 @@ function showHintOnChangePassword() {
         alert('Please log in first');
         return;
     }
-    
     const hintDisplay = document.getElementById('hint-display-change');
     if (user.passwordHint) {
         hintDisplay.textContent = `Hint: ${user.passwordHint}`;
@@ -1242,62 +1126,44 @@ async function changePassword() {
     const currentPassword = document.getElementById('current-password').value;
     const newPassword = document.getElementById('new-password').value;
     const confirmPassword = document.getElementById('confirm-new-password').value;
-    
     const user = JSON.parse(localStorage.getItem('currentUser'));
     if (!user) {
         alert('Please log in first');
         return;
     }
-    
-    // edge cases
     if (!currentPassword) {
         alert('Please enter your current password');
         return;
     }
-    
     if (!newPassword || !confirmPassword) {
         alert('Please enter and confirm your new password');
         return;
     }
-    
-    // max length
     if (newPassword.length > 50) {
         alert('Password cannot be longer than 50 characters');
         return;
     }
-    
     if (currentPassword.length > 50) {
         alert('Password cannot be longer than 50 characters');
         return;
     }
-    
-    // check current password matches
     const hashedCurrent = await hashPassword(currentPassword);
     if (user.password !== hashedCurrent) {
         alert('Current password is incorrect');
         return;
     }
-    
-    // check new password is different from current
     if (currentPassword === newPassword) {
         alert('New password cannot be the same as the current password');
         return;
     }
-    
-    // check passwords match
     if (newPassword !== confirmPassword) {
         alert('New passwords do not match');
         return;
     }
-    
-    // hash new password
     const hashedNew = await hashPassword(newPassword);
     user.password = hashedNew;
-    
-    // update in firebase
     await saveUserToFirebase(user);
     localStorage.setItem('currentUser', JSON.stringify(user));
-    
     alert('Password changed successfully!');
     closeChangePassword();
 }
