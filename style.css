@@ -932,7 +932,7 @@ body {
 
 .rank-explanation {
     padding: 25px;
-    text-align: center;   
+    text-align: center;
     font-size: 15px;
     display: flex;
     flex-direction: column;
@@ -940,7 +940,7 @@ body {
 }
 
 .rank-explanation h3 {
-        color: #2c3e50;
+    color: #2c3e50;
 }
 
 .rank-breakdown .breakdown-item {
@@ -1530,10 +1530,16 @@ body {
     .dashboard-one-page {
         padding: 10px 15px;
         top: 60px;
+        justify-content: flex-start;
+        overflow-y: auto;
     }
     .top-row {
-        margin-bottom: -50px;
-        padding: 0 10px;
+        margin-bottom: 5px;
+        padding: 0 5px;
+    }
+    .welcome-message {
+        padding: 5px 10px;
+        gap: 5px;
     }
     .welcome-text {
         font-size: 14px;
@@ -1543,56 +1549,77 @@ body {
     }
     .dashboard-grid {
         grid-template-columns: 1fr;
-        gap: 15px;
+        gap: 10px;
+        margin-top: 0;
     }
     .left-column {
         max-height: none;
-        padding: 12px;
+        padding: 10px;
+        gap: 8px;
+    }
+    .progress-text {
+        margin-top: 5px;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+    .progress-text div {
+        padding: 2px 0;
+    }
+    .progress-container {
+        padding: 10px;
+        border-radius: 12px;
+    }
+    .progress-bar-bg {
+        height: 18px;
+        border-radius: 10px;
+    }
+    .progress-numbers {
+        font-size: 12px;
+    }
+    .stats-container {
+        padding: 10px;
+        border-radius: 12px;
+    }
+    .stat-row {
+        margin: 4px 0;
+        padding: 3px 0;
+    }
+    .stat-label {
+        font-size: 13px;
+    }
+    .stat-value {
+        font-size: 15px;
     }
     .middle-column {
-        order: -1;
+        order: 0;
+        padding: 5px 0;
+        max-height: 250px;
     }
     .chart-container-big {
         width: min(200px, 40vw);
         height: min(200px, 40vw);
         max-width: 200px;
         max-height: 200px;
+        padding: 15px;
+        border-width: 3px;
     }
     .right-column {
         flex-direction: row;
         gap: 10px;
-        padding: 10px;
+        padding: 5px 0;
+        justify-content: center;
     }
     .btn-action {
-        padding: 10px;
+        padding: 12px 15px;
         font-size: 14px;
+        border-radius: 30px;
+        flex: 1;
     }
     .btn-icon {
         font-size: 20px;
     }
     .btn-text {
         font-size: 12px;
-    }
-    .stats-container {
-        padding: 10px;
-    }
-    .stat-label {
-        font-size: 12px;
-    }
-    .stat-value {
-        font-size: 14px;
-    }
-    .progress-container {
-        padding: 10px;
-    }
-    .progress-numbers {
-        font-size: 12px;
-    }
-    .progress-bar-bg {
-        height: 20px;
-    }
-    .progress-text {
-        font-size: 14px;
     }
     .subjects-strip {
         height: 40px;
